@@ -1,0 +1,58 @@
+[
+  {
+    "meetingId": "m-rob-01",
+    "userId": "u-maria",
+    "presente": true,
+    "horas": 4,
+    "observacao": null,
+    "homologadoEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "meetingId": "m-rob-01",
+    "userId": "u-joao",
+    "presente": false,
+    "horas": 0,
+    "observacao": "Consulta médica",
+    "homologadoEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "meetingId": "m-rob-01",
+    "userId": "u-d02",
+    "presente": true,
+    "horas": 4,
+    "observacao": null,
+    "homologadoEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "meetingId": "m-rob-01",
+    "userId": "u-d03",
+    "presente": true,
+    "horas": 4,
+    "observacao": null,
+    "homologadoEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "meetingId": "m-blk-01",
+    "userId": "u-thiago",
+    "presente": false,
+    "horas": 0,
+    "observacao": null,
+    "homologadoEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "meetingId": "m-blk-02",
+    "userId": "u-thiago",
+    "presente": true,
+    "horas": 4,
+    "observacao": null,
+    "homologadoEm": "2027-02-27T12:00:00Z"
+  },
+  {
+    "meetingId": "m-blk-03",
+    "userId": "u-thiago",
+    "presente": true,
+    "horas": 4,
+    "observacao": null,
+    "homologadoEm": "2027-03-01T22:00:00Z"
+  }
+]

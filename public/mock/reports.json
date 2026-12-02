@@ -1,0 +1,90 @@
+[
+  {
+    "id": "r-rob-1",
+    "projectId": "p-robotica",
+    "tipo": "PLANO",
+    "titulo": "Plano de atividades",
+    "prazo": "2027-03-05",
+    "status": "ACEITO",
+    "enviadoEm": "2027-03-01T15:00:00Z",
+    "resumo": "Plano aprovado pela coordenação.",
+    "arquivoNome": "plano-robotica.pdf"
+  },
+  {
+    "id": "r-rob-2",
+    "projectId": "p-robotica",
+    "tipo": "PARCIAL",
+    "titulo": "Parcial · prestação de contas",
+    "prazo": "2027-03-31",
+    "status": "PENDENTE",
+    "enviadoEm": null,
+    "resumo": null,
+    "arquivoNome": null
+  },
+  {
+    "id": "r-rob-3",
+    "projectId": "p-robotica",
+    "tipo": "FINAL",
+    "titulo": "Final de atividades",
+    "prazo": "2027-07-31",
+    "status": "PENDENTE",
+    "enviadoEm": null,
+    "resumo": null,
+    "arquivoNome": null
+  },
+  {
+    "id": "r-blk-1",
+    "projectId": "p-blockchain",
+    "tipo": "PARCIAL",
+    "titulo": "Parcial · prestação de contas",
+    "prazo": "2027-03-31",
+    "status": "PENDENTE",
+    "enviadoEm": null,
+    "resumo": null,
+    "arquivoNome": null
+  },
+  {
+    "id": "r-inc-1",
+    "projectId": "p-inclusao",
+    "tipo": "PARCIAL",
+    "titulo": "Parcial · prestação de contas",
+    "prazo": "2027-02-15",
+    "status": "PENDENTE",
+    "enviadoEm": null,
+    "resumo": null,
+    "arquivoNome": null
+  },
+  {
+    "id": "r-tea-1",
+    "projectId": "p-teatro",
+    "tipo": "PARCIAL",
+    "titulo": "Parcial · prestação de contas",
+    "prazo": "2027-02-20",
+    "status": "PENDENTE",
+    "enviadoEm": null,
+    "resumo": null,
+    "arquivoNome": null
+  },
+  {
+    "id": "r-lib-1",
+    "projectId": "p-libras",
+    "tipo": "PLANO",
+    "titulo": "Plano de atividades",
+    "prazo": "2027-02-28",
+    "status": "PENDENTE",
+    "enviadoEm": null,
+    "resumo": null,
+    "arquivoNome": null
+  },
+  {
+    "id": "r-web-1",
+    "projectId": "p-webdesign",
+    "tipo": "FINAL",
+    "titulo": "Final de atividades",
+    "prazo": "2025-11-30",
+    "status": "ACEITO",
+    "enviadoEm": "2025-11-27T12:00:00Z",
+    "resumo": "Curso concluído com 25 participantes.",
+    "arquivoNome": "final-webdesign.pdf"
+  }
+]

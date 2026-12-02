@@ -1,0 +1,74 @@
+[
+  {
+    "id": "g-001",
+    "projectId": "p-robotica",
+    "userId": "u-maria",
+    "tipo": "CNPQ",
+    "modalidade": "PIBIC",
+    "inicio": "2027-03-01",
+    "fim": null
+  },
+  {
+    "id": "g-002",
+    "projectId": "p-robotica",
+    "userId": "u-d02",
+    "tipo": "CNPQ",
+    "modalidade": "PIBIC",
+    "inicio": "2027-03-01",
+    "fim": null
+  },
+  {
+    "id": "g-003",
+    "projectId": "p-robotica",
+    "userId": "u-joao",
+    "tipo": "PROEC",
+    "modalidade": "PIBEX",
+    "inicio": "2027-03-01",
+    "fim": null
+  },
+  {
+    "id": "g-004",
+    "projectId": "p-blockchain",
+    "userId": "u-thiago",
+    "tipo": "CNPQ",
+    "modalidade": "PIBIC",
+    "inicio": "2027-03-01",
+    "fim": null
+  },
+  {
+    "id": "g-005",
+    "projectId": "p-dados",
+    "userId": "u-maria",
+    "tipo": "PROEC",
+    "modalidade": "PIBEX",
+    "inicio": "2027-02-20",
+    "fim": null
+  },
+  {
+    "id": "g-006",
+    "projectId": "p-horta",
+    "userId": "u-d08",
+    "tipo": "PROEC",
+    "modalidade": "PIBEX",
+    "inicio": "2027-02-20",
+    "fim": null
+  },
+  {
+    "id": "g-007",
+    "projectId": "p-libras",
+    "userId": "u-d08",
+    "tipo": "PROEC",
+    "modalidade": "PIBEX",
+    "inicio": "2027-02-20",
+    "fim": null
+  },
+  {
+    "id": "g-008",
+    "projectId": "p-inclusao",
+    "userId": "u-d10",
+    "tipo": "PROEC",
+    "modalidade": "PIBEX",
+    "inicio": "2026-08-01",
+    "fim": "2026-12-15"
+  }
+]

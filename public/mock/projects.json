@@ -1,0 +1,704 @@
+[
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IC-2",
+    "cargaSemanal": null,
+    "palavrasChave": ["computação", "robótica", "arduino", "educação"],
+    "objetivos": [
+      "Despertar o interesse por ciência e tecnologia.",
+      "Formar 60 estudantes em lógica de programação.",
+      "Produzir material didático aberto."
+    ],
+    "plano": [
+      {
+        "etapa": "Capacitação dos bolsistas",
+        "periodo": "mar"
+      },
+      {
+        "etapa": "Oficinas nas escolas (qui 14h–16h)",
+        "periodo": "abr–jun"
+      },
+      {
+        "etapa": "Mostra final e relatório",
+        "periodo": "jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 3,
+      "coeficienteMin": 6,
+      "horarios": [
+        {
+          "dia": "QUI",
+          "inicio": "14:00",
+          "fim": "16:00"
+        }
+      ]
+    },
+    "id": "p-robotica",
+    "titulo": "Robótica nas Escolas Públicas de Cuiabá",
+    "modalidade": "EXTENSAO",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-ricardo",
+    "unidade": "Instituto de Computação",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jul",
+    "cargaHoraria": 120,
+    "vagas": 8,
+    "inscricoesFim": "2027-03-15",
+    "descricao": "Oficinas semanais de robótica educacional com kits Arduino para alunos do 8º e 9º ano de três escolas estaduais.",
+    "cotasBolsa": {
+      "CNPQ": 3,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IC-1",
+    "cargaSemanal": 20,
+    "palavrasChave": ["computação", "blockchain", "agronegócio"],
+    "objetivos": [
+      "Mapear a cadeia de custódia de dois produtores parceiros.",
+      "Construir um protótipo de registro em blockchain permissionada."
+    ],
+    "plano": [
+      {
+        "etapa": "Revisão bibliográfica",
+        "periodo": "mar–abr"
+      },
+      {
+        "etapa": "Protótipo",
+        "periodo": "mai–set"
+      },
+      {
+        "etapa": "Avaliação e artigo",
+        "periodo": "out–dez"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 3,
+      "coeficienteMin": 6.5,
+      "horarios": []
+    },
+    "id": "p-blockchain",
+    "titulo": "Blockchain para rastreabilidade do agronegócio",
+    "modalidade": "PESQUISA",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-helena",
+    "unidade": "Instituto de Computação",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–dez",
+    "cargaHoraria": 400,
+    "vagas": 3,
+    "inscricoesFim": "2027-03-10",
+    "descricao": "Pesquisa sobre registro distribuído para rastrear a origem de grãos e carne produzidos em Mato Grosso.",
+    "cotasBolsa": {
+      "CNPQ": 1,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2026-07-01",
+    "bloco": "FCA",
+    "cargaSemanal": null,
+    "palavrasChave": ["inclusão", "comunicação", "idosos"],
+    "objetivos": ["Atender 80 pessoas idosas.", "Reduzir golpes digitais entre os participantes."],
+    "plano": [
+      {
+        "etapa": "Aulas semanais",
+        "periodo": "ago–nov"
+      },
+      {
+        "etapa": "Encerramento",
+        "periodo": "dez"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": []
+    },
+    "id": "p-inclusao",
+    "titulo": "Inclusão Digital para a Terceira Idade",
+    "modalidade": "EXTENSAO",
+    "situacao": "EM_ANDAMENTO",
+    "docenteId": "u-andre",
+    "unidade": "Faculdade de Comunicação",
+    "periodo": "2026/2",
+    "periodoDescricao": "ago–dez",
+    "cargaHoraria": 80,
+    "vagas": 6,
+    "inscricoesFim": "2026-07-31",
+    "descricao": "Aulas de uso de celular, aplicativos de banco e segurança na internet para pessoas idosas da comunidade.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IF",
+    "cargaSemanal": 20,
+    "palavrasChave": ["computação", "visão computacional", "meio ambiente", "pantanal"],
+    "objetivos": [
+      "Treinar um detector de fumaça com imagens públicas.",
+      "Comparar alertas com os dados do INPE."
+    ],
+    "plano": [
+      {
+        "etapa": "Coleta de imagens",
+        "periodo": "mar–mai"
+      },
+      {
+        "etapa": "Treino e validação",
+        "periodo": "jun–out"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 4,
+      "coeficienteMin": 7,
+      "horarios": []
+    },
+    "id": "p-queimadas",
+    "titulo": "Visão computacional para monitorar queimadas no Pantanal",
+    "modalidade": "PESQUISA",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-paulo",
+    "unidade": "Instituto de Física",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–dez",
+    "cargaHoraria": 400,
+    "vagas": 2,
+    "inscricoesFim": "2027-03-20",
+    "descricao": "Detecção de focos de incêndio em imagens de satélite e câmeras de torre com redes neurais.",
+    "cotasBolsa": {
+      "CNPQ": 1,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2026-02-01",
+    "bloco": "IC-2",
+    "cargaSemanal": null,
+    "palavrasChave": ["computação", "programação", "competição"],
+    "objetivos": ["Classificar duas equipes para a fase regional."],
+    "plano": [
+      {
+        "etapa": "Treinos",
+        "periodo": "mar–mai"
+      },
+      {
+        "etapa": "Seletiva",
+        "periodo": "jun"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": []
+    },
+    "id": "p-maratona",
+    "titulo": "Maratona de Programação UFMT",
+    "modalidade": "EXTENSAO",
+    "situacao": "ENCERRADO",
+    "docenteId": "u-julia",
+    "unidade": "Instituto de Computação",
+    "periodo": "2026/1",
+    "periodoDescricao": "mar–jun",
+    "cargaHoraria": 60,
+    "vagas": 20,
+    "inscricoesFim": "2026-03-01",
+    "encerradoEm": "2026-06-30",
+    "descricao": "Treinos semanais e seletiva local para a Maratona SBC de Programação.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "FAAZ",
+    "cargaSemanal": null,
+    "palavrasChave": ["agronomia", "sustentabilidade", "alimentação"],
+    "objetivos": ["Produzir 500 kg de hortaliças no semestre.", "Oferecer oficinas de compostagem."],
+    "plano": [
+      {
+        "etapa": "Preparo dos canteiros (ter manhã)",
+        "periodo": "mar"
+      },
+      {
+        "etapa": "Plantio e manejo",
+        "periodo": "abr–jun"
+      },
+      {
+        "etapa": "Colheita e relatório",
+        "periodo": "jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": [
+        {
+          "dia": "TER",
+          "inicio": "08:00",
+          "fim": "11:00"
+        }
+      ]
+    },
+    "id": "p-horta",
+    "titulo": "Horta Comunitária Universitária",
+    "modalidade": "EXTENSAO",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-marcos",
+    "unidade": "Faculdade de Agronomia",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jul",
+    "cargaHoraria": 90,
+    "vagas": 15,
+    "inscricoesFim": "2027-03-08",
+    "descricao": "Manejo de uma horta orgânica no campus, com doação da produção ao restaurante universitário.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IL",
+    "cargaSemanal": null,
+    "palavrasChave": ["libras", "acessibilidade", "inclusão"],
+    "objetivos": ["Formar 40 pessoas no nível básico."],
+    "plano": [
+      {
+        "etapa": "Formação dos bolsistas",
+        "periodo": "mar"
+      },
+      {
+        "etapa": "Turmas",
+        "periodo": "abr–jun"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 2,
+      "coeficienteMin": 5,
+      "horarios": [
+        {
+          "dia": "SEG",
+          "inicio": "18:30",
+          "fim": "20:30"
+        }
+      ]
+    },
+    "id": "p-libras",
+    "titulo": "Libras para a Comunidade Universitária",
+    "modalidade": "EXTENSAO",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-renata",
+    "unidade": "Instituto de Linguagens",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jun",
+    "cargaHoraria": 60,
+    "vagas": 10,
+    "inscricoesFim": "2027-03-12",
+    "descricao": "Curso básico de Libras ministrado por bolsistas a servidores e estudantes.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IF",
+    "cargaSemanal": 12,
+    "palavrasChave": ["meio ambiente", "sensores", "água"],
+    "objetivos": ["Instalar cinco estações de coleta.", "Publicar os dados em formato aberto."],
+    "plano": [
+      {
+        "etapa": "Montagem dos sensores",
+        "periodo": "mar–mai"
+      },
+      {
+        "etapa": "Coleta",
+        "periodo": "jun–nov"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 2,
+      "coeficienteMin": 6,
+      "horarios": []
+    },
+    "id": "p-agua",
+    "titulo": "Qualidade da água no Rio Cuiabá",
+    "modalidade": "PESQUISA",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-paulo",
+    "unidade": "Instituto de Física",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–nov",
+    "cargaHoraria": 300,
+    "vagas": 4,
+    "inscricoesFim": "2027-03-18",
+    "descricao": "Rede de sensores de baixo custo para medir turbidez e temperatura em cinco pontos do rio.",
+    "cotasBolsa": {
+      "CNPQ": 1,
+      "PROEC": 1
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IC-1",
+    "cargaSemanal": 10,
+    "palavrasChave": ["computação", "dados abertos", "transparência"],
+    "objetivos": ["Publicar três painéis navegáveis."],
+    "plano": [
+      {
+        "etapa": "Levantamento",
+        "periodo": "mar"
+      },
+      {
+        "etapa": "Painéis",
+        "periodo": "abr–jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 3,
+      "coeficienteMin": 6,
+      "horarios": []
+    },
+    "id": "p-dados",
+    "titulo": "Dados Abertos da Prefeitura de Cuiabá",
+    "modalidade": "PESQUISA",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-helena",
+    "unidade": "Instituto de Computação",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jul",
+    "cargaHoraria": 160,
+    "vagas": 3,
+    "inscricoesFim": "2027-03-25",
+    "descricao": "Painéis públicos com dados de saúde e educação do município.",
+    "cotasBolsa": {
+      "CNPQ": 1,
+      "PROEC": 1
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "IF",
+    "cargaSemanal": null,
+    "palavrasChave": ["física", "astronomia", "educação"],
+    "objetivos": ["Visitar 10 escolas."],
+    "plano": [
+      {
+        "etapa": "Planejamento",
+        "periodo": "abr"
+      },
+      {
+        "etapa": "Visitas (sex noite)",
+        "periodo": "mai–jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 2,
+      "coeficienteMin": 5.5,
+      "horarios": [
+        {
+          "dia": "SEX",
+          "inicio": "19:00",
+          "fim": "21:00"
+        }
+      ]
+    },
+    "id": "p-astronomia",
+    "titulo": "Astronomia nas Escolas",
+    "modalidade": "EXTENSAO",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-paulo",
+    "unidade": "Instituto de Física",
+    "periodo": "2027/1",
+    "periodoDescricao": "abr–jul",
+    "cargaHoraria": 70,
+    "vagas": 6,
+    "inscricoesFim": "2027-03-30",
+    "descricao": "Sessões de observação com telescópio e oficinas de foguetes de garrafa PET em escolas municipais.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2026-07-01",
+    "bloco": "FCA",
+    "cargaSemanal": null,
+    "palavrasChave": ["cultura", "teatro", "comunicação"],
+    "objetivos": ["Estrear um espetáculo no fim do semestre."],
+    "plano": [
+      {
+        "etapa": "Ensaios",
+        "periodo": "ago–nov"
+      },
+      {
+        "etapa": "Temporada",
+        "periodo": "dez"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": []
+    },
+    "id": "p-teatro",
+    "titulo": "Teatro Universitário em Cena",
+    "modalidade": "EXTENSAO",
+    "situacao": "EM_ANDAMENTO",
+    "docenteId": "u-caio",
+    "unidade": "Faculdade de Comunicação",
+    "periodo": "2026/2",
+    "periodoDescricao": "ago–dez",
+    "cargaHoraria": 100,
+    "vagas": 12,
+    "inscricoesFim": "2026-07-31",
+    "descricao": "Montagem de uma peça com estudantes e apresentações abertas no Teatro Universitário.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "FACC",
+    "cargaSemanal": null,
+    "palavrasChave": ["empreendedorismo", "sustentabilidade", "gestão"],
+    "objetivos": ["Acompanhar 10 negócios comunitários."],
+    "plano": [
+      {
+        "etapa": "Diagnóstico",
+        "periodo": "mar–abr"
+      },
+      {
+        "etapa": "Mentorias",
+        "periodo": "mai–jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 2,
+      "coeficienteMin": 5,
+      "horarios": [
+        {
+          "dia": "QUA",
+          "inicio": "14:00",
+          "fim": "17:00"
+        }
+      ]
+    },
+    "id": "p-empreende",
+    "titulo": "Empreendedorismo Social no Campus",
+    "modalidade": "EXTENSAO",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-lia",
+    "unidade": "Faculdade de Administração",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jul",
+    "cargaHoraria": 80,
+    "vagas": 8,
+    "inscricoesFim": "2027-03-14",
+    "descricao": "Mentoria a empreendedores da economia solidária do entorno do campus.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2025-08-01",
+    "bloco": "IC-2",
+    "cargaSemanal": null,
+    "palavrasChave": ["computação", "web", "design"],
+    "objetivos": ["Formar 25 pessoas."],
+    "plano": [
+      {
+        "etapa": "Aulas",
+        "periodo": "set–nov"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": []
+    },
+    "id": "p-webdesign",
+    "titulo": "Curso de Web Design",
+    "modalidade": "EXTENSAO",
+    "situacao": "ENCERRADO",
+    "docenteId": "u-julia",
+    "unidade": "Instituto de Computação",
+    "periodo": "2025/2",
+    "periodoDescricao": "set–nov",
+    "cargaHoraria": 26,
+    "vagas": 25,
+    "inscricoesFim": "2025-08-30",
+    "encerradoEm": "2025-11-28",
+    "descricao": "Curso introdutório de HTML, CSS e design de interfaces para a comunidade.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "FM",
+    "cargaSemanal": null,
+    "palavrasChave": ["saúde", "saúde mental", "acolhimento"],
+    "objetivos": ["Realizar 12 rodas de conversa."],
+    "plano": [
+      {
+        "etapa": "Formação",
+        "periodo": "mar"
+      },
+      {
+        "etapa": "Rodas de conversa",
+        "periodo": "abr–jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": [
+        {
+          "dia": "QUA",
+          "inicio": "18:00",
+          "fim": "20:00"
+        }
+      ]
+    },
+    "id": "p-saude",
+    "titulo": "Saúde Mental na Universidade",
+    "modalidade": "EXTENSAO",
+    "situacao": "INSCRICOES_ABERTAS",
+    "docenteId": "u-ana",
+    "unidade": "Faculdade de Medicina",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jul",
+    "cargaHoraria": 90,
+    "vagas": 10,
+    "inscricoesFim": "2027-03-22",
+    "descricao": "Rodas de conversa e campanhas de prevenção com apoio do serviço de psicologia.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 2
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "FM",
+    "cargaSemanal": 20,
+    "palavrasChave": ["saúde", "inteligência artificial"],
+    "objetivos": ["Validar o modelo com dados anonimizados."],
+    "plano": [
+      {
+        "etapa": "Anonimização dos dados",
+        "periodo": "abr–jun"
+      },
+      {
+        "etapa": "Modelagem",
+        "periodo": "jul–dez"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 5,
+      "coeficienteMin": 7,
+      "horarios": []
+    },
+    "id": "p-ia-sus",
+    "titulo": "IA para triagem no SUS",
+    "modalidade": "PESQUISA",
+    "situacao": "EM_APROVACAO",
+    "docenteId": "u-ana",
+    "unidade": "Faculdade de Medicina",
+    "periodo": "2027/1",
+    "periodoDescricao": "abr–dez",
+    "cargaHoraria": 400,
+    "vagas": 3,
+    "inscricoesFim": "2027-04-10",
+    "descricao": "Modelo de apoio à classificação de risco em unidades de pronto atendimento.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "FCA",
+    "cargaSemanal": null,
+    "palavrasChave": ["cultura", "cinema"],
+    "objetivos": ["Realizar 8 sessões abertas."],
+    "plano": [
+      {
+        "etapa": "Curadoria",
+        "periodo": "mar"
+      },
+      {
+        "etapa": "Sessões",
+        "periodo": "abr–jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": []
+    },
+    "id": "p-cine",
+    "titulo": "Cine Debate Universitário",
+    "modalidade": "EXTENSAO",
+    "situacao": "EM_APROVACAO",
+    "docenteId": "u-caio",
+    "unidade": "Faculdade de Comunicação",
+    "periodo": "2027/1",
+    "periodoDescricao": "mar–jul",
+    "cargaHoraria": 60,
+    "vagas": 6,
+    "inscricoesFim": "2027-03-31",
+    "descricao": "Sessões quinzenais de cinema seguidas de debate com convidados.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 0
+    }
+  },
+  {
+    "inscricoesInicio": "2027-02-01",
+    "bloco": "FACC",
+    "cargaSemanal": null,
+    "palavrasChave": ["sustentabilidade", "gestão"],
+    "objetivos": ["Propor três medidas de economia."],
+    "plano": [
+      {
+        "etapa": "Medições",
+        "periodo": "abr–mai"
+      },
+      {
+        "etapa": "Relatório",
+        "periodo": "jun–jul"
+      }
+    ],
+    "requisitos": {
+      "semestreMin": 1,
+      "coeficienteMin": 0,
+      "horarios": []
+    },
+    "id": "p-sustentabilidade",
+    "titulo": "Sustentabilidade no Campus",
+    "modalidade": "EXTENSAO",
+    "situacao": "EM_APROVACAO",
+    "docenteId": "u-lia",
+    "unidade": "Faculdade de Administração",
+    "periodo": "2027/1",
+    "periodoDescricao": "abr–jul",
+    "cargaHoraria": 60,
+    "vagas": 8,
+    "inscricoesFim": "2027-04-05",
+    "descricao": "Diagnóstico de consumo de energia e água nos blocos do campus Cuiabá.",
+    "cotasBolsa": {
+      "CNPQ": 0,
+      "PROEC": 0
+    }
+  }
+]

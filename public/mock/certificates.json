@@ -1,0 +1,20 @@
+[
+  {
+    "id": "c-001",
+    "userId": "u-thiago",
+    "projectId": "p-webdesign",
+    "enrollmentId": "e-045",
+    "horas": 26,
+    "codigoVerificador": "UFMT-EXT-1B77-04AE-5C10",
+    "emitidoEm": "2025-11-28T12:00:00Z"
+  },
+  {
+    "id": "c-002",
+    "userId": "u-lucas",
+    "projectId": "p-maratona",
+    "enrollmentId": "e-046",
+    "horas": 60,
+    "codigoVerificador": "UFMT-EXT-3D19-A6F0-C21E",
+    "emitidoEm": "2026-06-30T12:00:00Z"
+  }
+]

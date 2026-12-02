@@ -1,0 +1,92 @@
+[
+  {
+    "id": "m-rob-01",
+    "projectId": "p-robotica",
+    "pauta": "Planejamento",
+    "inicio": "2027-02-25T18:00:00Z",
+    "local": "Sala 12 · IC",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "id": "m-rob-02",
+    "projectId": "p-robotica",
+    "pauta": "Oficina 1 — sensores",
+    "inicio": "2027-03-11T18:00:00Z",
+    "local": "E.E. Pres. Médici",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": null
+  },
+  {
+    "id": "m-rob-03",
+    "projectId": "p-robotica",
+    "pauta": "Oficina 2 — sensores",
+    "inicio": "2027-03-18T18:00:00Z",
+    "local": "E.E. Pres. Médici",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": null
+  },
+  {
+    "id": "m-blk-01",
+    "projectId": "p-blockchain",
+    "pauta": "Leitura de artigos",
+    "inicio": "2027-02-25T18:00:00Z",
+    "local": "Lab. LABTEC",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": "2027-02-26T12:00:00Z"
+  },
+  {
+    "id": "m-blk-02",
+    "projectId": "p-blockchain",
+    "pauta": "Kick-off",
+    "inicio": "2027-02-26T18:00:00Z",
+    "local": "Lab. LABTEC",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": "2027-02-27T12:00:00Z"
+  },
+  {
+    "id": "m-blk-03",
+    "projectId": "p-blockchain",
+    "pauta": "Modelagem de lotes",
+    "inicio": "2027-03-01T18:00:00Z",
+    "local": "Lab. LABTEC",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": "2027-03-01T22:00:00Z"
+  },
+  {
+    "id": "m-blk-04",
+    "projectId": "p-blockchain",
+    "pauta": "Revisão do contrato Soroban",
+    "inicio": "2027-03-04T18:00:00Z",
+    "local": "Lab. LABTEC",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": null
+  },
+  {
+    "id": "m-blk-05",
+    "projectId": "p-blockchain",
+    "pauta": "Apresentação parcial",
+    "inicio": "2027-03-25T18:00:00Z",
+    "local": "Sala 12 · IC",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": null
+  },
+  {
+    "id": "m-blk-06",
+    "projectId": "p-blockchain",
+    "pauta": "Integração com o front-end",
+    "inicio": "2027-04-01T18:00:00Z",
+    "local": "Online",
+    "duracaoHoras": 4,
+    "avisarPorEmail": true,
+    "homologadaEm": null
+  }
+]

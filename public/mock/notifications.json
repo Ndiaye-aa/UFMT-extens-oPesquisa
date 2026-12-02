@@ -1,0 +1,20 @@
+[
+  {
+    "id": "n-001",
+    "userId": "u-thiago",
+    "tipo": "INSCRICAO",
+    "texto": "Sua inscrição em Blockchain para rastreabilidade do agronegócio foi aprovada. Você já está na lista de presença.",
+    "link": "#/discente/meus-projetos/p-blockchain",
+    "criadoEm": "2027-02-25T15:00:00Z",
+    "lido": false
+  },
+  {
+    "id": "n-002",
+    "userId": "u-thiago",
+    "tipo": "INSCRICAO",
+    "texto": "Sua inscrição em Horta Comunitária Universitária foi indeferida. Veja o motivo em Minhas inscrições.",
+    "link": "#/discente/inscricoes",
+    "criadoEm": "2027-02-21T15:00:00Z",
+    "lido": false
+  }
+]

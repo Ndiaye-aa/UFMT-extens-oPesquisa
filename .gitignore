@@ -1,0 +1,9 @@
+coverage/
+dist/
+.env.local
+.lighthouseci/
+node_modules/
+playwright-report/
+test-results/
+*.pdf
+!docs/*.pdf

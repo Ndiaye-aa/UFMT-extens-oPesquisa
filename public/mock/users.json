@@ -1,0 +1,330 @@
+[
+  {
+    "id": "u-thiago",
+    "cpf": "05234179850",
+    "nome": "Thiago Moreira Teles",
+    "email": "thiago.teles@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-ricardo",
+    "cpf": "31820456790",
+    "nome": "Prof. Dr. Ricardo Lima",
+    "email": "ricardo.lima@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-coord",
+    "cpf": "42710938588",
+    "nome": "Profa. Dra. Carla Mendonça",
+    "email": "proec.coordenacao@ufmt.br",
+    "role": "COORDENACAO",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-maria",
+    "cpf": "19384726087",
+    "nome": "Maria Souza",
+    "email": "maria.souza@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-lucas",
+    "cpf": "28475619355",
+    "nome": "Lucas Pereira",
+    "email": "lucas.pereira@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-beatriz",
+    "cpf": "37561028407",
+    "nome": "Beatriz Rocha",
+    "email": "beatriz.rocha@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-gabriel",
+    "cpf": "46650213764",
+    "nome": "Gabriel Martins",
+    "email": "gabriel.martins@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-joao",
+    "cpf": "55749302857",
+    "nome": "João Teodoro",
+    "email": "joao.teodoro@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-helena",
+    "cpf": "60010020020",
+    "nome": "Profa. Dra. Helena Costa",
+    "email": "helena.costa@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-andre",
+    "cpf": "60010811907",
+    "nome": "Prof. Me. André Santos",
+    "email": "andre.santos@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-paulo",
+    "cpf": "60011603844",
+    "nome": "Prof. Dr. Paulo Arruda",
+    "email": "paulo.arruda@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-julia",
+    "cpf": "60012395765",
+    "nome": "Profa. Dra. Júlia Prado",
+    "email": "julia.prado@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-marcos",
+    "cpf": "60013187600",
+    "nome": "Prof. Dr. Marcos Silva",
+    "email": "marcos.silva@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-ana",
+    "cpf": "60013979531",
+    "nome": "Profa. Dra. Ana Ribeiro",
+    "email": "ana.ribeiro@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-caio",
+    "cpf": "60014771403",
+    "nome": "Prof. Dr. Caio Mendes",
+    "email": "caio.mendes@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-lia",
+    "cpf": "60015563340",
+    "nome": "Profa. Me. Lia Moura",
+    "email": "lia.moura@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-renata",
+    "cpf": "60016355288",
+    "nome": "Profa. Dra. Renata Okada",
+    "email": "renata.okada@ufmt.br",
+    "role": "DOCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d01",
+    "cpf": "70030040035",
+    "nome": "Ana Clara Vieira",
+    "email": "ana.clara.vieira@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d02",
+    "cpf": "70030655170",
+    "nome": "Bruno Henrique Lopes",
+    "email": "bruno.henrique.lopes@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d03",
+    "cpf": "70031270247",
+    "nome": "Camila Duarte",
+    "email": "camila.duarte@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d04",
+    "cpf": "70031885381",
+    "nome": "Diego Ramos",
+    "email": "diego.ramos@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d05",
+    "cpf": "70032500475",
+    "nome": "Eduarda Nunes",
+    "email": "eduarda.nunes@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d06",
+    "cpf": "70033115508",
+    "nome": "Felipe Arantes",
+    "email": "felipe.arantes@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d07",
+    "cpf": "70033730687",
+    "nome": "Giovana Pires",
+    "email": "giovana.pires@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d08",
+    "cpf": "70034345710",
+    "nome": "Heitor Campos",
+    "email": "heitor.campos@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d09",
+    "cpf": "70034960899",
+    "nome": "Isabela Freitas",
+    "email": "isabela.freitas@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d10",
+    "cpf": "70035575921",
+    "nome": "Júlio César Moraes",
+    "email": "julio.cesar.moraes@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d11",
+    "cpf": "70036191051",
+    "nome": "Karina Lemos",
+    "email": "karina.lemos@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d12",
+    "cpf": "70036806102",
+    "nome": "Leonardo Batista",
+    "email": "leonardo.batista@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d13",
+    "cpf": "70037421280",
+    "nome": "Marina Queiroz",
+    "email": "marina.queiroz@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d14",
+    "cpf": "70038036312",
+    "nome": "Nícolas Prado",
+    "email": "nicolas.prado@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d15",
+    "cpf": "70038651491",
+    "nome": "Olívia Barros",
+    "email": "olivia.barros@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d16",
+    "cpf": "70039266524",
+    "nome": "Pedro Henrique Dias",
+    "email": "pedro.henrique.dias@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d17",
+    "cpf": "70039881601",
+    "nome": "Rafaela Moura",
+    "email": "rafaela.moura@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d18",
+    "cpf": "70040496716",
+    "nome": "Samuel Teixeira",
+    "email": "samuel.teixeira@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d19",
+    "cpf": "70041111800",
+    "nome": "Tainá Correia",
+    "email": "taina.correia@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d20",
+    "cpf": "70041726944",
+    "nome": "Vitor Hugo Lima",
+    "email": "vitor.hugo.lima@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d21",
+    "cpf": "70042342074",
+    "nome": "Yasmin Cardoso",
+    "email": "yasmin.cardoso@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d22",
+    "cpf": "70042957109",
+    "nome": "Wesley Fontes",
+    "email": "wesley.fontes@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d23",
+    "cpf": "70043572286",
+    "nome": "Larissa Rezende",
+    "email": "larissa.rezende@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  },
+  {
+    "id": "u-d24",
+    "cpf": "70044187319",
+    "nome": "Mateus Coelho",
+    "email": "mateus.coelho@sou.ufmt.br",
+    "role": "DISCENTE",
+    "passwordHash": "0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d"
+  }
+]

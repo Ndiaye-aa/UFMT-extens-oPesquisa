@@ -1,0 +1,1057 @@
+/* Layout da SPA. Só var(--token) do Design System; nenhuma cor ou medida de marca nova. */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body.u-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#app {
+  flex: 1;
+  position: relative;
+}
+.u-app :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+.app-skip {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 10;
+  background: var(--surface);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius-sm);
+}
+.app-skip:focus {
+  top: var(--space-2);
+}
+.app-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.app-page {
+  padding-bottom: var(--space-5);
+}
+.app-center {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) 0 var(--space-5);
+}
+.app-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.app-error {
+  max-width: 440px;
+  text-align: center;
+}
+.app-profile-card {
+  max-width: 568px;
+}
+.app-loading {
+  padding: var(--space-4) 0;
+}
+/* O u-side do DS fica dentro do <ufmt-side-nav>; a regra mobile do DS mira o filho direto. */
+@media (max-width: 768px) {
+  .u-app .u-login__box {
+    width: 100%;
+    margin: 0 var(--space-3);
+  }
+  .u-app .u-input,
+  .u-app .u-select,
+  .u-app .u-textarea {
+    font-size: 16px;
+  }
+  .u-app .u-btn {
+    min-height: 44px;
+  }
+  ufmt-side-nav {
+    display: none;
+  }
+  .app-bottom .u-tabbar {
+    position: fixed;
+  }
+  .app-footer {
+    padding-bottom: 80px;
+  }
+}
+@media (min-width: 769px) {
+  ufmt-bottom-nav {
+    display: none;
+  }
+}
+
+.app-more {
+  position: fixed;
+  right: var(--space-2);
+  bottom: 72px;
+  z-index: 6;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+.app-more[hidden] {
+  display: none;
+}
+.app-more a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 10px;
+  color: var(--ink-soft);
+}
+.app-more a i {
+  color: var(--primary);
+  width: 18px;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* WCAG 1.4.1: link dentro de texto corrido precisa de algo além da cor. */
+.u-app .u-login__box a,
+.u-app .u-alert a,
+.u-app .app-error p a,
+.u-app .app-footer a {
+  text-decoration: underline;
+}
+
+/* ===== Sprint 2 ===== */
+.u-app button.u-a11y {
+  border: 0;
+  cursor: pointer;
+  /* No protótipo o botão flutua na borda direita; numa página que rola, precisa ser fixo. */
+  position: fixed;
+  z-index: 7;
+}
+.app-chip--indigo {
+  background: var(--ufmt-indigo);
+}
+.app-show-m {
+  display: none;
+}
+.app-link-btn {
+  font: inherit;
+  font-size: 12px;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 0 var(--space-1);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.app-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.app-chips:empty {
+  display: none;
+}
+.app-chip-btn {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.app-badge {
+  padding: 1px 5px;
+  margin-left: 2px;
+}
+.app-badge[hidden] {
+  display: none;
+}
+
+/* Filtros: no desktop o <dialog> some como caixa (display: contents) e os campos entram na grade. */
+.app-filters__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.3fr 1.3fr auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+.app-filter-sheet {
+  display: contents;
+}
+.app-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font-size: 13px;
+}
+.app-empty-state {
+  text-align: center;
+  padding: var(--space-5) var(--space-3);
+}
+.app-empty-state > i {
+  font-size: 32px;
+  color: var(--ink-muted);
+}
+.app-empty-state p {
+  margin: var(--space-2) 0;
+}
+.app-empty {
+  margin: 0;
+}
+.app-detail-title {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  margin: 10px 0 4px;
+  color: var(--ink);
+}
+.app-detail-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.app-block-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+}
+.app-back {
+  font-size: 13px;
+}
+.app-mitem__kv {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+.u-mitem.is-hl {
+  background: var(--primary-soft);
+}
+
+/* Diálogo modal e avisos rápidos */
+.app-dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  width: min(480px, calc(100vw - 32px));
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.app-dialog::backdrop {
+  background: rgba(16, 35, 67, 0.45);
+}
+.app-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.app-dialog__form .u-h2 {
+  margin: 0;
+}
+.app-dialog__actions {
+  justify-content: flex-end;
+}
+.app-toasts {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(420px, calc(100vw - 32px));
+}
+.app-toast {
+  align-items: center;
+}
+.app-toast__close {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-muted);
+  min-width: 32px;
+  min-height: 32px;
+}
+
+@media (max-width: 768px) {
+  .app-show-m {
+    display: revert;
+  }
+  .u-btn.app-show-m {
+    display: inline-flex;
+  }
+  .app-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-filters {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .app-filters__grid {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+  }
+  .app-filters__q > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  /* No celular o mesmo <dialog> vira painel inferior (Mobile03b). */
+  .app-filter-sheet {
+    display: none;
+  }
+  .app-filter-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85vh;
+    overflow: auto;
+    border: 0;
+    border-radius: 12px 12px 0 0;
+    padding: var(--space-4) var(--space-3) var(--space-3);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .app-filter-sheet::backdrop {
+    background: rgba(16, 35, 67, 0.45);
+  }
+  .app-filters__submit {
+    justify-content: center;
+  }
+  .app-toasts {
+    bottom: 80px;
+    left: var(--space-3);
+  }
+}
+
+/* Com o VLibras carregado, fica só o botão oficial dele; o do DS é o reserva. */
+body.has-vlibras .u-a11y {
+  display: none;
+}
+@media (max-width: 768px) {
+  /* Telas com barra de ação fixa: o botão reserva sobe para não cobri-la (como no M04). */
+  body:has(.app-cta-m) .u-app .u-a11y,
+  body.u-app:has(.app-cta-m) .u-a11y {
+    bottom: 136px;
+  }
+}
+ul.u-mlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 768px) {
+  .u-app .u-crumb {
+    display: none;
+  }
+  .u-app .app-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .u-app .u-mitem__row.app-show-m {
+    display: flex;
+  }
+}
+
+/* ===== Sprint 3 ===== */
+/* Barra de ação: no desktop some (detalhe) ou fica no fluxo (perfil); no celular vira o u-cta fixo do DS. */
+.u-cta.app-cta-m {
+  display: none;
+}
+.app-form-actions {
+  justify-content: flex-end;
+}
+.app-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.app-plain-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.app-avail th,
+.app-avail td {
+  text-align: center;
+}
+.app-avail tbody th {
+  text-align: left;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.app-avail__cell {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.app-avail__cell input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+.app-avail abbr {
+  text-decoration: none;
+}
+.app-my-enrollment .u-mitem__row {
+  justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+  .app-profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .u-app .u-cta.app-cta-m,
+  .u-app .app-cta-m {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 64px;
+    z-index: 4;
+    margin: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    gap: var(--space-2);
+  }
+  .u-app .app-cta-m .u-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .u-app .app-cta-m > div {
+    flex: none;
+  }
+  /* Espaço para a barra fixa não cobrir o fim do conteúdo. */
+  .u-app .u-layout:has(.app-cta-m) {
+    padding-bottom: 160px;
+  }
+  .app-avail th,
+  .app-avail td {
+    padding: 2px;
+  }
+}
+
+/* ===== Sprint 4 (docente) ===== */
+.app-inline-field {
+  width: auto;
+}
+.app-inline-field .u-select {
+  width: auto;
+}
+.u-input--sm {
+  padding: 4px 8px;
+}
+.app-choose .u-mitem__title {
+  color: var(--primary);
+}
+
+/* Nova proposta */
+.app-grid-ident {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.app-span-2 {
+  grid-column: span 2;
+}
+.app-span-4 {
+  grid-column: 1 / -1;
+}
+.app-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.u-field-legend {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.app-add-horario {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: var(--space-2);
+  align-items: end;
+}
+.app-add-horario .u-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.app-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.app-step {
+  display: grid;
+  grid-template-columns: 28px 2fr 1fr auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+.app-step__n {
+  align-self: center;
+  margin-top: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.app-section-error {
+  margin-top: var(--space-2);
+}
+
+/* Reuniões e frequência */
+.app-meetings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.app-attendance-table th[scope='row'] {
+  font-weight: 400;
+  background: var(--surface);
+}
+.app-attendance-table tr.is-absent td,
+.app-attendance-table tr.is-absent th {
+  background: var(--danger-soft);
+}
+/* Interruptor (u-switch do DS) com checkbox de verdade por baixo, para teclado e leitor de tela. */
+.app-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  min-height: 44px;
+}
+.app-switch input {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  flex: none;
+}
+.app-switch input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  transition: left 0.15s;
+}
+.app-switch input:checked {
+  background: var(--success);
+}
+.app-switch input:checked::after {
+  left: 19px;
+}
+.app-switch input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.app-switch__label {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 52px;
+}
+
+@media (max-width: 768px) {
+  .app-grid-ident,
+  .app-add-horario {
+    grid-template-columns: 1fr 1fr;
+  }
+  .app-span-2 {
+    grid-column: 1 / -1;
+  }
+  .app-add-horario .u-btn {
+    grid-column: 1 / -1;
+  }
+  .app-step {
+    grid-template-columns: 28px 1fr auto;
+  }
+  .app-step > .u-field:nth-of-type(2) {
+    grid-column: 2 / 3;
+  }
+  .app-meetings-grid {
+    grid-template-columns: 1fr;
+  }
+  /* M10: no celular a chamada vem antes do agendamento. */
+  .app-meetings-grid > [data-region='attendance'] {
+    order: -1;
+  }
+  .u-app .app-selection-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .u-app .app-selection-tools .app-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  /* Chamada vira lista de cartões, como o M10. */
+  .app-attendance-table,
+  .app-attendance-table tbody,
+  .app-attendance-table tr,
+  .app-attendance-table td,
+  .app-attendance-table th[scope='row'] {
+    display: block;
+    border: 0;
+  }
+  .app-attendance-table {
+    border: 0;
+    background: transparent;
+  }
+  .app-attendance-table thead {
+    display: none;
+  }
+  .app-attendance-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .app-attendance-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+  }
+  .app-attendance-table tr.is-absent {
+    border-color: var(--danger);
+  }
+  .app-attendance-table td,
+  .app-attendance-table th[scope='row'] {
+    padding: 0;
+  }
+  .app-attendance-table td.u-num {
+    grid-row: 2;
+    text-align: left;
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+  .app-attendance-table td:last-child {
+    grid-column: 1 / -1;
+  }
+  .app-att-name {
+    font-weight: 500;
+  }
+}
+
+/* ===== Sprint 5 ===== */
+.app-tabpanel {
+  padding: var(--space-3);
+}
+.app-tabpanel:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.app-tabs .u-tabs {
+  padding: 0 var(--space-3);
+  overflow-x: auto;
+}
+.app-dash-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.app-dash-head {
+  align-items: flex-end;
+}
+.app-notices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.app-notice {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: var(--space-2);
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.app-notice:first-child {
+  border-top: 0;
+}
+.app-notice.is-unread {
+  background: var(--primary-soft);
+  border-radius: var(--radius-sm);
+  padding-inline: var(--space-2);
+}
+.app-notice.is-unread a {
+  font-weight: 500;
+}
+.app-notice__date {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ufmt-purple);
+}
+.app-notice__icon {
+  color: var(--primary);
+  font-size: 18px;
+  margin-top: 2px;
+  justify-self: center;
+}
+.u-app .app-notice a {
+  color: var(--ink);
+}
+.app-total {
+  padding: 8px 16px;
+}
+.app-total b {
+  color: var(--ufmt-purple);
+  font-size: 18px;
+}
+.app-cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.app-cert {
+  margin: 0;
+}
+.app-cert__sign {
+  display: flex;
+  gap: 48px;
+  margin-top: var(--space-3);
+  font-size: 12px;
+}
+.app-cert__sign > div {
+  border-top: 1px solid var(--ink);
+  padding-top: 4px;
+  width: 160px;
+}
+.app-danger-card {
+  border-color: var(--danger);
+}
+.app-danger-card .u-h3 {
+  color: var(--danger);
+}
+.app-terminate {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.app-report-form {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.app-validate {
+  width: 460px;
+}
+.app-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+}
+.app-dl dt {
+  font-weight: 700;
+}
+.app-dl dd {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .app-dash-split,
+  .app-cert-grid,
+  .app-terminate {
+    grid-template-columns: 1fr;
+  }
+  .app-dash-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .u-app .app-validate {
+    width: 100%;
+  }
+}
+.app-tabs .u-tabs a {
+  white-space: nowrap;
+}
+
+/* ===== Sprint 6 (coordenação) ===== */
+.app-danger-text {
+  color: var(--danger);
+}
+.app-search-sm {
+  width: 200px;
+}
+.app-search-sm .u-input {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.app-compact li {
+  font-size: 12px;
+  line-height: 16px;
+}
+.app-inline-filters {
+  display: flex;
+  gap: var(--space-3);
+  align-items: end;
+  flex-wrap: wrap;
+}
+.app-proposal summary {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+}
+.app-proposal summary::-webkit-details-marker {
+  display: none;
+}
+.app-proposal summary::after {
+  content: 'Ver detalhes ▾';
+  font-size: 12px;
+  color: var(--primary);
+}
+.app-proposal[open] summary::after {
+  content: 'Fechar ▴';
+}
+.app-proposal__title {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-proposal__body {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.app-dl--grid {
+  margin: var(--space-2) 0 var(--space-3);
+}
+.app-acumulo + .app-acumulo {
+  margin-top: var(--space-3);
+}
+@media (max-width: 768px) {
+  .app-search-sm {
+    width: 100%;
+  }
+}
+
+/* ===== Sistema independente do Portal ===== */
+.u-app a.app-brand {
+  color: var(--on-purple);
+}
+.u-app a.app-brand:hover {
+  text-decoration: none;
+}
+.app-user {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ===== Cabeçalho em duas camadas (sem a barra branca de atalhos) ===== */
+.u-app .u-bar {
+  height: 56px;
+  justify-content: space-between;
+  padding: 0 14.7%;
+}
+.u-bar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.u-app a.u-bar__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--on-purple);
+  font-weight: 700;
+  font-size: 14px;
+}
+.u-app a.u-bar__item:hover {
+  text-decoration: none;
+  opacity: 0.85;
+}
+.u-bar__item .u-count {
+  top: -8px;
+  left: 8px;
+}
+.u-app .u-emblem {
+  width: 64px;
+  height: 64px;
+  top: 8px;
+}
+.u-app .u-page-title {
+  margin-top: 28px;
+}
+
+/* ===== Menu lateral ===== */
+.u-app .u-layout {
+  padding-left: var(--space-4);
+}
+ufmt-side-nav {
+  position: sticky;
+  top: var(--space-3);
+}
+.u-app .u-side {
+  padding: 12px;
+  box-shadow: var(--shadow-nav);
+  border-color: transparent;
+  border-radius: 10px;
+}
+.u-side__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.u-side__avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--ufmt-purple);
+  color: var(--on-purple);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.u-side__name {
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.u-side__user > div {
+  min-width: 0;
+}
+.u-side__user .u-chip {
+  margin-top: 4px;
+}
+.u-side__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.u-app .u-side a {
+  position: relative;
+  min-height: 40px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--ink-soft);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.u-app .u-side a i {
+  font-size: 15px;
+  width: 20px;
+}
+.u-app .u-side a:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+.u-app .u-side a.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+.u-app .u-side a.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+.u-app .u-side .u-count {
+  font-size: 11px;
+  min-width: 20px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 6px;
+}
+
+@media (max-width: 768px) {
+  .u-app .u-bar {
+    height: 52px;
+    padding: 0 16px;
+  }
+  .u-bar__right {
+    gap: 18px;
+  }
+  .u-app .u-emblem {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+  }
+  .u-app .u-page-title {
+    margin-top: 18px;
+  }
+}
+.app-notice--plain {
+  grid-template-columns: 28px 1fr;
+}

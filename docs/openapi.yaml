@@ -1,0 +1,1426 @@
+openapi: 3.1.0
+info:
+  title: UFMT · Projetos de Extensão e Pesquisa
+  version: 1.0.0
+  description: |
+    Contrato entre o front-end e o back-end. O mock do front (VITE_API_MODE=mock) implementa
+    exatamente estes endpoints, e um teste valida as respostas do mock contra estes schemas.
+
+    - Autenticação: `Authorization: Bearer <token>` em toda rota fora de /auth.
+    - Erros: sempre `Error` ({ code, message, fields? }). 401 → o front faz logout; 403 → página de acesso negado.
+    - Datas: ISO 8601 (UTC). Datas sem hora: AAAA-MM-DD.
+    - O servidor é a fonte da verdade para regras de negócio (requisitos, vagas, RBAC): o front só repete as
+      checagens para dar retorno rápido.
+
+    `x-status: implementado` = já existe no mock e está coberto por teste.
+servers:
+  - url: http://localhost:3000
+    description: Back-end local (VITE_API_URL)
+security:
+  - bearer: []
+tags:
+  - name: auth
+  - name: perfil
+  - name: projetos
+  - name: inscrições
+  - name: docente
+  - name: coordenação
+
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Login por CPF e senha (RF02)
+      x-status: implementado
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cpf, senha]
+              properties:
+                cpf: { $ref: '#/components/schemas/Cpf' }
+                senha: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Primeiro acesso (RF01). Cria um Discente.
+      x-status: implementado
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cpf, nome, email, senha]
+              properties:
+                cpf: { $ref: '#/components/schemas/Cpf' }
+                nome: { type: string, minLength: 1 }
+                email: { type: string, format: email }
+                senha: { type: string, minLength: 8 }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /auth/password-reset:
+    post:
+      tags: [auth]
+      summary: Pede código de recuperação (RF03). Responde igual com ou sem cadastro.
+      x-status: implementado
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cpf]
+              properties:
+                cpf: { $ref: '#/components/schemas/Cpf' }
+      responses:
+        '200':
+          description: Código enviado (se houver cadastro)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [emailMasked]
+                properties:
+                  emailMasked: { type: [string, 'null'], examples: ['ad***@sou.ufmt.br'] }
+  /auth/password-reset/confirm:
+    post:
+      tags: [auth]
+      summary: Redefine a senha com o código recebido (RF03)
+      x-status: implementado
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cpf, codigo, novaSenha]
+              properties:
+                cpf: { $ref: '#/components/schemas/Cpf' }
+                codigo: { type: string, pattern: '^\d{6}$' }
+                novaSenha: { type: string, minLength: 8 }
+      responses:
+        '200':
+          description: Senha redefinida
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ok' }
+        '422': { $ref: '#/components/responses/Error' }
+
+  /me:
+    get:
+      tags: [perfil]
+      summary: Usuário logado, contato e registro acadêmico (RF04, RF05)
+      x-status: implementado
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '401': { $ref: '#/components/responses/Error' }
+  /me/contact:
+    patch:
+      tags: [perfil]
+      summary: Atualiza e-mail de avisos e telefone (RF04). Outros campos são ignorados (RNF10).
+      x-status: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [emailAvisos]
+              additionalProperties: false
+              properties:
+                emailAvisos: { type: string, format: email }
+                telefone: { $ref: '#/components/schemas/Telefone' }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '422': { $ref: '#/components/responses/Error' }
+  /me/availability:
+    patch:
+      tags: [perfil]
+      summary: Atualiza a grade de disponibilidade do discente (RF05)
+      x-status: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [disponibilidade]
+              additionalProperties: false
+              properties:
+                disponibilidade:
+                  type: array
+                  items: { $ref: '#/components/schemas/Slot' }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+
+  /projects:
+    get:
+      tags: [projetos]
+      summary: Catálogo com busca, filtros e paginação de 12 (RF06–RF08)
+      x-status: implementado
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: 'Palavras (todas precisam aparecer); sem diferença de acento ou caixa' }
+        - { name: modalidade, in: query, schema: { $ref: '#/components/schemas/Modalidade' } }
+        - { name: situacao, in: query, schema: { $ref: '#/components/schemas/SituacaoProjeto' } }
+        - { name: docente, in: query, schema: { type: string }, description: 'id do docente' }
+        - { name: unidade, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+      responses:
+        '200':
+          description: Página de projetos visíveis ao discente
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectPage' }
+  /projects/{id}:
+    get:
+      tags: [projetos]
+      summary: Detalhe do projeto (RF09). 404 se o perfil não pode vê-lo.
+      x-status: implementado
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Projeto
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectDetail' }
+        '404': { $ref: '#/components/responses/Error' }
+  /projects/{id}/enrollments:
+    post:
+      tags: [inscrições]
+      summary: Inscreve o discente (RF10). O servidor recalcula requisitos (RF12), prazo e vagas.
+      x-status: implementado
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                interesse: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: Inscrição criada em análise
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Enrollment' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409':
+          description: ALREADY_ENROLLED ou ENROLLMENT_CLOSED
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422':
+          description: REQUIREMENTS_NOT_MET
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /me/enrollments:
+    get:
+      tags: [inscrições]
+      summary: Minhas inscrições, mais recentes primeiro, sem as canceladas (RF11)
+      x-status: implementado
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Enrollment' }
+  /me/enrollments/{id}:
+    delete:
+      tags: [inscrições]
+      summary: Cancela uma inscrição em análise
+      x-status: implementado
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Inscrição cancelada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Enrollment' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /me/projects:
+    get:
+      tags: [docente]
+      summary: Projetos do docente com contadores de inscrição
+      x-status: implementado
+      responses:
+        '200':
+          description: Projetos do docente
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/DocenteProject' }
+        '403': { $ref: '#/components/responses/Error' }
+  # ---------- Sprint 5: acompanhamento ----------
+  /me/projects/{id}/dashboard:
+    get:
+      tags: [inscrições]
+      summary: Painel do projeto do discente (RF13) com alertas de reunião e prazo (RF15)
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Dashboard' }
+        '404': { $ref: '#/components/responses/Error' }
+  /me/notifications:
+    get:
+      tags: [inscrições]
+      summary: Avisos guardados e lembretes calculados — reunião em até 7 dias, relatório em até 30 (RF15)
+      x-status: implementado
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Notifications' }
+  /me/notifications/read:
+    post:
+      tags: [inscrições]
+      summary: Marca avisos como lidos; sem ids, marca todos
+      x-status: implementado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids: { type: array, items: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Notifications' }
+  /me/certificates:
+    get:
+      tags: [inscrições]
+      summary: Certificados do discente, total de horas e projetos ainda em curso (RF14)
+      x-status: implementado
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CertificateList' }
+  /certificates/{code}/verify:
+    get:
+      tags: [inscrições]
+      summary: Valida um código verificador (RNF07). Público; RGA mascarado (RNF03).
+      x-status: implementado
+      security: []
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string, pattern: '^UFMT-EXT-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$' } }
+      responses:
+        '200':
+          description: Certificado válido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CertificateVerification' }
+        '404': { $ref: '#/components/responses/Error' }
+  /projects/{id}/reports:
+    get:
+      tags: [docente]
+      summary: Relatórios exigidos do projeto (RF21). statusExibido marca ATRASADO depois do prazo.
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Report' } }
+        '403': { $ref: '#/components/responses/Error' }
+  /reports/{id}/submit:
+    post:
+      tags: [docente]
+      summary: Envia o relatório (RF21). Resumo com pelo menos 20 caracteres; o arquivo PDF é do back-end.
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resumo]
+              properties:
+                resumo: { type: string, minLength: 20, maxLength: 2000 }
+                arquivoNome: { type: [string, 'null'] }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Report' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /enrollments/{id}/termination:
+    post:
+      tags: [docente]
+      summary: Desliga o discente com justificativa (RF22); encerra a bolsa do projeto e avisa o discente
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motivo]
+              properties:
+                motivo: { type: string, minLength: 10 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Enrollment' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /projects/{id}/grants:
+    get:
+      tags: [docente]
+      summary: Cotas, bolsas e participantes que podem receber bolsa (RF23)
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GrantPanel' }
+    post:
+      tags: [docente]
+      summary: Vincula bolsa (RF23). 409 GRANT_ACCUMULATION se o discente já tem bolsa ativa; 409 NO_GRANT_QUOTA sem cota.
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId, tipo]
+              properties:
+                userId: { type: string }
+                tipo: { enum: [CNPQ, PROEC] }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GrantRow' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /grants/{id}:
+    delete:
+      tags: [docente]
+      summary: Encerra a bolsa hoje (a cota volta a ficar livre)
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GrantRow' }
+        '409': { $ref: '#/components/responses/Error' }
+  /projects/{id}/conclusion:
+    post:
+      tags: [docente]
+      summary: Conclui o projeto e emite certificados para quem tem frequência ≥ 75% (RF14). Exige relatório final enviado.
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: Projeto encerrado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [project, certificadosEmitidos, semCertificado]
+                properties:
+                  project: { $ref: '#/components/schemas/Project' }
+                  certificadosEmitidos: { type: integer }
+                  semCertificado: { type: array, items: { type: string } }
+        '409': { $ref: '#/components/responses/Error' }
+  /proposals:
+    post:
+      tags: [docente]
+      summary: Envia proposta para a coordenação (RF16). O projeto nasce EM_APROVACAO.
+      x-status: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProposalInput' }
+      responses:
+        '200':
+          description: Proposta em aprovação
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectDetail' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422':
+          description: VALIDATION, com `fields` por campo do formulário
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /projects/{id}/candidates:
+    get:
+      tags: [docente]
+      summary: Candidatos lado a lado (RF17). RGA e coeficiente só durante a seleção ou para a coordenação (RNF03).
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: Candidatos
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CandidateList' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /enrollments/{id}/decision:
+    patch:
+      tags: [docente]
+      summary: Aprova ou indefere (RF18). Aprovar para no limite de vagas; indeferir exige motivo (≥ 10 caracteres). Avisa o discente.
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Decision' }
+      responses:
+        '200':
+          description: Inscrição atualizada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Enrollment' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409':
+          description: ALREADY_DECIDED ou NO_VACANCIES
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /projects/{id}/meetings:
+    get:
+      tags: [docente]
+      summary: Reuniões do projeto, em ordem de data
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: Reuniões
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Meeting' } }
+        '403': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [docente]
+      summary: Agenda reunião e avisa os aprovados (RF19)
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pauta, inicio, local]
+              properties:
+                pauta: { type: string, minLength: 3 }
+                inicio: { type: string, format: date-time, description: 'Não pode ser antes de hoje' }
+                local: { type: string }
+                duracaoHoras: { type: integer, minimum: 1, maximum: 12, default: 4 }
+                avisarPorEmail: { type: boolean, default: true }
+      responses:
+        '200':
+          description: Reunião
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Meeting' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /meetings/{id}/attendance:
+    get:
+      tags: [docente]
+      summary: Chamada da reunião (participantes = aprovados; se homologada, o que foi registrado)
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: Chamada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Attendance' }
+    put:
+      tags: [docente]
+      summary: Homologa a frequência (RF20). Depois de homologada, não muda mais (409).
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [presencas]
+              properties:
+                presencas:
+                  type: array
+                  description: Um item para cada participante
+                  items:
+                    type: object
+                    required: [userId, presente]
+                    properties:
+                      userId: { type: string }
+                      presente: { type: boolean }
+                      observacao: { type: [string, 'null'], maxLength: 200 }
+      responses:
+        '200':
+          description: Chamada homologada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Attendance' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  # ---------- Sprint 6: coordenação (todas exigem perfil COORDENACAO) ----------
+  /admin/dashboard:
+    get:
+      tags: [coordenação]
+      summary: Painel geral — indicadores, novidades, acúmulos, propostas e alunos com mais horas
+      x-status: implementado
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminDashboard' }
+        '403': { $ref: '#/components/responses/Error' }
+  /admin/proposals:
+    get:
+      tags: [coordenação]
+      summary: Propostas aguardando decisão, mais recentes primeiro
+      x-status: implementado
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Project' } }
+        '403': { $ref: '#/components/responses/Error' }
+  /proposals/{id}/decision:
+    patch:
+      tags: [coordenação]
+      summary: Aprova (abre inscrições e cria relatórios parcial e final) ou recusa com motivo; avisa o docente
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Decision' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectDetail' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /admin/students:
+    get:
+      tags: [coordenação]
+      summary: Alunos em projetos (RF24), com projetos, horas e bolsas; acúmulos primeiro
+      x-status: implementado
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: Nome, RGA ou curso }
+        - { name: inProject, in: query, schema: { type: boolean }, description: Só quem tem projeto ativo }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/StudentRow' } }
+        '403': { $ref: '#/components/responses/Error' }
+  /admin/extension-hours:
+    get:
+      tags: [coordenação]
+      summary: Horas por aluno (RF25) — certificadas por modalidade e em curso
+      x-status: implementado
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HoursReport' }
+        '403': { $ref: '#/components/responses/Error' }
+  /admin/grants:
+    get:
+      tags: [coordenação]
+      summary: Acúmulos indevidos de bolsa e cotas por projeto ativo (RF23)
+      x-status: implementado
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GrantsOverview' }
+        '403': { $ref: '#/components/responses/Error' }
+  /admin/grants/{id}:
+    delete:
+      tags: [coordenação]
+      summary: Encerra a bolsa excedente de um acúmulo; avisa discente e docente
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GrantRow' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /admin/reports:
+    get:
+      tags: [coordenação]
+      summary: Relatórios exigidos de todos os projetos — atrasados e para analisar primeiro
+      x-status: implementado
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AdminReport' } }
+        '403': { $ref: '#/components/responses/Error' }
+  /reports/{id}/review:
+    patch:
+      tags: [coordenação]
+      summary: Aceita ou devolve um relatório enviado (devolver exige comentário); avisa o docente
+      x-status: implementado
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decisao]
+              properties:
+                decisao: { enum: [ACEITAR, DEVOLVER] }
+                comentario: { type: string, minLength: 10 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminReport' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    Error:
+      description: Erro no formato único
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Session:
+      description: Sessão aberta
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Session' }
+    Me:
+      description: Usuário logado
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Me' }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, examples: [VALIDATION, INVALID_CREDENTIALS, REQUIREMENTS_NOT_MET] }
+        message: { type: string }
+        fields: { type: object, additionalProperties: { type: string } }
+    Ok:
+      type: object
+      required: [ok]
+      properties: { ok: { const: true } }
+    Cpf: { type: string, pattern: '^\d{11}$', description: 'Só dígitos; o servidor valida os dígitos verificadores (RNF04)' }
+    Telefone: { type: [string, 'null'], pattern: '^\(\d{2}\) \d \d{4}-\d{4}$' }
+    Role: { enum: [DISCENTE, DOCENTE, COORDENACAO] }
+    Modalidade: { enum: [EXTENSAO, PESQUISA] }
+    SituacaoProjeto: { enum: [RASCUNHO, EM_APROVACAO, REPROVADA, INSCRICOES_ABERTAS, EM_ANDAMENTO, ENCERRADO] }
+    StatusInscricao: { enum: [EM_ANALISE, APROVADA, INDEFERIDA, DESLIGADA, CONCLUIDA, CANCELADA] }
+    Slot:
+      type: string
+      pattern: '^(SEG|TER|QUA|QUI|SEX)-(MANHA|TARDE|NOITE)$'
+      examples: [QUI-TARDE]
+    Horario:
+      type: object
+      required: [dia, inicio, fim]
+      properties:
+        dia: { enum: [SEG, TER, QUA, QUI, SEX, SAB] }
+        inicio: { type: string, pattern: '^\d{2}:\d{2}$' }
+        fim: { type: string, pattern: '^\d{2}:\d{2}$' }
+    User:
+      type: object
+      required: [id, cpf, nome, email, role]
+      not: { required: [passwordHash] }
+      properties:
+        id: { type: string }
+        cpf: { $ref: '#/components/schemas/Cpf' }
+        nome: { type: string }
+        email: { type: string, format: email }
+        role: { $ref: '#/components/schemas/Role' }
+    Session:
+      type: object
+      required: [token, user]
+      properties:
+        token: { type: string }
+        user: { $ref: '#/components/schemas/User' }
+    AcademicRecord:
+      type: object
+      description: Dados oficiais. Somente leitura para o discente (RNF10).
+      required: [userId, rga, curso, semestre, coeficiente, disponibilidade]
+      properties:
+        userId: { type: string }
+        rga: { type: string, pattern: '^\d{12}$' }
+        curso: { type: string }
+        campus: { type: string }
+        semestre: { type: integer, minimum: 1 }
+        coeficiente: { type: number, minimum: 0, maximum: 10 }
+        imi: { type: number }
+        ultimoPeriodo: { type: string }
+        estruturaCurso: { type: string }
+        situacao: { type: string }
+        disponibilidade: { type: array, items: { $ref: '#/components/schemas/Slot' } }
+    Me:
+      allOf:
+        - $ref: '#/components/schemas/User'
+        - type: object
+          required: [contato, academicRecord, bolsas]
+          properties:
+            contato:
+              type: object
+              required: [emailAvisos, telefone]
+              properties:
+                emailAvisos: { type: string, format: email }
+                telefone: { $ref: '#/components/schemas/Telefone' }
+            academicRecord:
+              oneOf:
+                - $ref: '#/components/schemas/AcademicRecord'
+                - type: 'null'
+            bolsas: { type: array, items: { $ref: '#/components/schemas/BolsaResumo' } }
+    PersonRef:
+      type: object
+      required: [id, nome]
+      properties:
+        id: { type: string }
+        nome: { type: string }
+    Project:
+      type: object
+      required: [id, titulo, modalidade, situacao, docenteId, docente, unidade, periodo, cargaHoraria, vagas, vagasOcupadas, vagasRestantes, inscricoesInicio, inscricoesFim, descricao, objetivos, plano, requisitos, palavrasChave]
+      properties:
+        id: { type: string }
+        titulo: { type: string }
+        modalidade: { $ref: '#/components/schemas/Modalidade' }
+        situacao: { $ref: '#/components/schemas/SituacaoProjeto' }
+        docenteId: { type: string }
+        docente:
+          oneOf:
+            - $ref: '#/components/schemas/PersonRef'
+            - type: 'null'
+        unidade: { type: string }
+        bloco: { type: [string, 'null'] }
+        periodo: { type: string, pattern: '^\d{4}/[12]$' }
+        periodoDescricao: { type: string }
+        cargaHoraria: { type: integer, minimum: 1 }
+        cargaSemanal: { type: [integer, 'null'] }
+        vagas: { type: integer, minimum: 1 }
+        vagasOcupadas: { type: integer, minimum: 0 }
+        vagasRestantes: { type: integer, minimum: 0 }
+        inscricoesInicio: { type: string, format: date }
+        inscricoesFim: { type: string, format: date }
+        encerradoEm: { type: string, format: date }
+        descricao: { type: string }
+        objetivos: { type: array, items: { type: string } }
+        palavrasChave: { type: array, items: { type: string } }
+        plano:
+          type: array
+          items:
+            type: object
+            required: [etapa, periodo]
+            properties:
+              etapa: { type: string }
+              periodo: { type: string }
+        requisitos:
+          type: object
+          required: [semestreMin, coeficienteMin, horarios]
+          properties:
+            semestreMin: { type: integer, minimum: 1 }
+            coeficienteMin: { type: number, minimum: 0 }
+            horarios: { type: array, items: { $ref: '#/components/schemas/Horario' } }
+    ProjectDetail:
+      allOf:
+        - $ref: '#/components/schemas/Project'
+        - type: object
+          required: [minhaInscricao]
+          properties:
+            minhaInscricao:
+              description: Inscrição do próprio usuário neste projeto (não cancelada), ou null
+              oneOf:
+                - type: 'null'
+                - type: object
+                  required: [id, status, criadoEm]
+                  properties:
+                    id: { type: string }
+                    status: { $ref: '#/components/schemas/StatusInscricao' }
+                    criadoEm: { type: string, format: date-time }
+    ProjectPage:
+      type: object
+      required: [items, total, page, pages, pageSize, facets]
+      properties:
+        items: { type: array, maxItems: 12, items: { $ref: '#/components/schemas/Project' } }
+        total: { type: integer, minimum: 0 }
+        page: { type: integer, minimum: 1 }
+        pages: { type: integer, minimum: 1 }
+        pageSize: { const: 12 }
+        facets:
+          type: object
+          required: [docentes, unidades]
+          properties:
+            docentes: { type: array, items: { $ref: '#/components/schemas/PersonRef' } }
+            unidades: { type: array, items: { type: string } }
+    Enrollment:
+      type: object
+      required: [id, projectId, userId, status, motivo, criadoEm, interesse, project]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        userId: { type: string }
+        status: { $ref: '#/components/schemas/StatusInscricao' }
+        motivo: { type: [string, 'null'], description: Preenchido em indeferimento e desligamento }
+        criadoEm: { type: string, format: date-time }
+        interesse: { type: [string, 'null'], maxLength: 500 }
+        project:
+          type: object
+          required: [id, titulo, modalidade, situacao, docente]
+          properties:
+            id: { type: string }
+            titulo: { type: string }
+            modalidade: { $ref: '#/components/schemas/Modalidade' }
+            situacao: { $ref: '#/components/schemas/SituacaoProjeto' }
+            docente:
+              oneOf:
+                - $ref: '#/components/schemas/PersonRef'
+                - type: 'null'
+    Candidate:
+      description: Visível só ao docente responsável e à coordenação. rga/coeficiente nulos fora da seleção (RNF03).
+      type: object
+      required: [enrollmentId, userId, nome, status, motivo, criadoEm, rga, semestre, coeficiente, requisitos]
+      properties:
+        enrollmentId: { type: string }
+        userId: { type: string }
+        nome: { type: string }
+        status: { $ref: '#/components/schemas/StatusInscricao' }
+        motivo: { type: [string, 'null'] }
+        interesse: { type: [string, 'null'] }
+        criadoEm: { type: string, format: date-time }
+        rga: { type: [string, 'null'] }
+        semestre: { type: [integer, 'null'] }
+        coeficiente: { type: [number, 'null'] }
+        requisitos:
+          type: object
+          required: [atendidos, total, items]
+          properties:
+            atendidos: { type: integer }
+            total: { type: integer }
+            items:
+              type: array
+              items:
+                type: object
+                required: [key, label, ok]
+                properties:
+                  key: { type: string }
+                  label: { type: string }
+                  ok: { type: boolean }
+                  you: { type: string }
+    CandidateList:
+      type: object
+      required: [project, dadosVisiveis, candidates]
+      properties:
+        project:
+          type: object
+          required: [id, titulo, vagas, vagasRestantes, situacao, requisitos]
+          properties:
+            id: { type: string }
+            titulo: { type: string }
+            vagas: { type: integer }
+            vagasRestantes: { type: integer, minimum: 0 }
+            situacao: { $ref: '#/components/schemas/SituacaoProjeto' }
+            requisitos: { $ref: '#/components/schemas/Project/properties/requisitos' }
+        dadosVisiveis: { type: boolean }
+        candidates: { type: array, items: { $ref: '#/components/schemas/Candidate' } }
+    DocenteProject:
+      allOf:
+        - $ref: '#/components/schemas/Project'
+        - type: object
+          required: [stats]
+          properties:
+            stats:
+              type: object
+              required: [inscritos, emAnalise, aprovados]
+              properties:
+                inscritos: { type: integer }
+                emAnalise: { type: integer }
+                aprovados: { type: integer }
+    Decision:
+      type: object
+      required: [decisao]
+      properties:
+        decisao: { enum: [APROVAR, INDEFERIR] }
+        motivo: { type: string, minLength: 10, description: Obrigatório ao indeferir/recusar; quem recebe a decisão lê este texto }
+    ProposalInput:
+      type: object
+      required: [titulo, modalidade, periodo, unidade, descricao, vagas, cargaHoraria, inscricoesInicio, inscricoesFim, requisitos, plano]
+      properties:
+        titulo: { type: string, minLength: 10 }
+        modalidade: { $ref: '#/components/schemas/Modalidade' }
+        periodo: { type: string, pattern: '^\d{4}/[12]$' }
+        unidade: { type: string }
+        bloco: { type: string }
+        descricao: { type: string, minLength: 30 }
+        objetivos: { type: array, items: { type: string } }
+        vagas: { type: integer, minimum: 1, maximum: 200 }
+        cargaHoraria: { type: integer, minimum: 1 }
+        inscricoesInicio: { type: string, format: date }
+        inscricoesFim: { type: string, format: date }
+        requisitos: { $ref: '#/components/schemas/Project/properties/requisitos' }
+        plano: { $ref: '#/components/schemas/Project/properties/plano' }
+    Meeting:
+      type: object
+      required: [id, projectId, pauta, inicio, local, duracaoHoras, avisarPorEmail, homologadaEm, resumo]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        pauta: { type: string }
+        inicio: { type: string, format: date-time }
+        local: { type: string }
+        duracaoHoras: { type: integer, minimum: 1 }
+        avisarPorEmail: { type: boolean }
+        homologadaEm: { type: [string, 'null'], format: date-time }
+        resumo:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [presentes, total]
+              properties:
+                presentes: { type: integer }
+                total: { type: integer }
+    Attendance:
+      type: object
+      required: [meeting, rows]
+      properties:
+        meeting: { $ref: '#/components/schemas/Meeting' }
+        rows:
+          type: array
+          items:
+            type: object
+            required: [userId, nome, presente, horas, observacao]
+            properties:
+              userId: { type: string }
+              nome: { type: string }
+              presente: { type: [boolean, 'null'], description: null enquanto não homologada }
+              horas: { type: number, minimum: 0 }
+              observacao: { type: [string, 'null'] }
+    Report:
+      type: object
+      required: [id, projectId, tipo, titulo, prazo, status, statusExibido, enviadoEm, resumo, arquivoNome]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        tipo: { enum: [PLANO, PARCIAL, FINAL] }
+        titulo: { type: string }
+        prazo: { type: string, format: date }
+        status: { enum: [PENDENTE, ENVIADO, ACEITO] }
+        statusExibido: { enum: [PENDENTE, ATRASADO, ENVIADO, ACEITO] }
+        enviadoEm: { type: [string, 'null'], format: date-time }
+        resumo: { type: [string, 'null'] }
+        arquivoNome: { type: [string, 'null'] }
+    Dashboard:
+      type: object
+      required: [project, inscricao, bolsa, frequencia, horasCumpridas, reunioes, proximaEntrega, proximasReunioes, historico, relatorios, alertas]
+      properties:
+        project:
+          type: object
+          required: [id, titulo, modalidade, situacao, plano, cargaHoraria]
+          properties:
+            id: { type: string }
+            titulo: { type: string }
+            modalidade: { $ref: '#/components/schemas/Modalidade' }
+            situacao: { $ref: '#/components/schemas/SituacaoProjeto' }
+            plano: { $ref: '#/components/schemas/Project/properties/plano' }
+            cargaHoraria: { type: integer }
+        inscricao:
+          type: object
+          required: [id, status, motivo]
+          properties:
+            id: { type: string }
+            status: { $ref: '#/components/schemas/StatusInscricao' }
+            motivo: { type: [string, 'null'] }
+        bolsa:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [tipo, modalidade, inicio]
+              properties:
+                tipo: { enum: [CNPQ, PROEC] }
+                modalidade: { type: string }
+                inicio: { type: string, format: date }
+        frequencia: { type: [number, 'null'], minimum: 0, maximum: 1, description: null antes da primeira reunião homologada }
+        horasCumpridas: { type: number, minimum: 0 }
+        reunioes:
+          type: object
+          required: [presentes, homologadas]
+          properties:
+            presentes: { type: integer }
+            homologadas: { type: integer }
+        proximaEntrega: { type: [string, 'null'], format: date }
+        proximasReunioes:
+          type: array
+          items:
+            type: object
+            required: [id, pauta, inicio, local]
+            properties:
+              id: { type: string }
+              pauta: { type: string }
+              inicio: { type: string, format: date-time }
+              local: { type: string }
+        historico:
+          type: array
+          items:
+            type: object
+            required: [meetingId, inicio, pauta, presente, horas]
+            properties:
+              meetingId: { type: string }
+              inicio: { type: string, format: date-time }
+              pauta: { type: string }
+              presente: { type: boolean }
+              horas: { type: number }
+        relatorios:
+          type: array
+          items:
+            type: object
+            required: [id, titulo, prazo, statusExibido]
+            properties:
+              id: { type: string }
+              titulo: { type: string }
+              prazo: { type: string, format: date }
+              statusExibido: { enum: [PENDENTE, ATRASADO, ENVIADO, ACEITO] }
+        alertas: { type: array, items: { $ref: '#/components/schemas/Reminder' } }
+    Reminder:
+      type: object
+      required: [tipo, data, texto, projeto, link]
+      properties:
+        tipo: { enum: [REUNIAO, PRAZO] }
+        data: { type: string, format: date }
+        texto: { type: string }
+        projeto: { type: string }
+        link: { type: string }
+    Notifications:
+      type: object
+      required: [naoLidos, avisos, prazos]
+      properties:
+        naoLidos: { type: integer, minimum: 0 }
+        avisos: { type: array, items: { $ref: '#/components/schemas/Notification' } }
+        prazos: { type: array, items: { $ref: '#/components/schemas/Reminder' } }
+    Notification:
+      type: object
+      required: [id, userId, tipo, texto, link, criadoEm, lido]
+      properties:
+        id: { type: string }
+        userId: { type: string }
+        tipo: { enum: [REUNIAO, PRAZO, INSCRICAO, CERTIFICADO, BOLSA, PROPOSTA] }
+        texto: { type: string }
+        link: { type: string }
+        criadoEm: { type: string, format: date-time }
+        lido: { type: boolean }
+    Grant:
+      type: object
+      required: [id, projectId, userId, tipo, modalidade, inicio, fim]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        userId: { type: string }
+        tipo: { enum: [CNPQ, PROEC] }
+        modalidade: { type: string, examples: [PIBIC, PIBEX] }
+        inicio: { type: string, format: date }
+        fim: { type: [string, 'null'], format: date }
+    GrantRow:
+      allOf:
+        - $ref: '#/components/schemas/Grant'
+        - type: object
+          required: [nome, ativa]
+          properties:
+            nome: { type: string }
+            ativa: { type: boolean }
+    GrantPanel:
+      type: object
+      required: [cotas, grants, elegiveis]
+      properties:
+        cotas:
+          type: object
+          additionalProperties:
+            type: object
+            required: [total, usadas]
+            properties:
+              total: { type: integer, minimum: 0 }
+              usadas: { type: integer, minimum: 0 }
+        grants: { type: array, items: { $ref: '#/components/schemas/GrantRow' } }
+        elegiveis:
+          type: array
+          items:
+            type: object
+            required: [userId, nome, bolsaEm]
+            properties:
+              userId: { type: string }
+              nome: { type: string }
+              bolsaEm: { type: array, items: { type: string }, description: Projetos onde já tem bolsa ativa (acúmulo) }
+    BolsaResumo:
+      type: object
+      required: [id, tipo, modalidade, inicio, fim, ativa, projeto]
+      properties:
+        id: { type: string }
+        tipo: { enum: [CNPQ, PROEC] }
+        modalidade: { type: string }
+        inicio: { type: string, format: date }
+        fim: { type: [string, 'null'], format: date }
+        ativa: { type: boolean }
+        projeto: { type: string }
+    Certificate:
+      type: object
+      required: [id, userId, projectId, enrollmentId, horas, codigoVerificador, emitidoEm, nome, rga, project]
+      properties:
+        id: { type: string }
+        userId: { type: string }
+        projectId: { type: string }
+        enrollmentId: { type: string }
+        horas: { type: number, minimum: 1 }
+        codigoVerificador: { type: string, pattern: '^UFMT-EXT-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$' }
+        emitidoEm: { type: string, format: date-time }
+        nome: { type: string }
+        rga: { type: [string, 'null'] }
+        project:
+          type: object
+          required: [id, titulo, modalidade, periodo, docente]
+          properties:
+            id: { type: string }
+            titulo: { type: string }
+            modalidade: { $ref: '#/components/schemas/Modalidade' }
+            periodo: { type: string }
+            docente: { type: string }
+    CertificateList:
+      type: object
+      required: [totalHoras, certificados, emCurso]
+      properties:
+        totalHoras: { type: number, minimum: 0 }
+        certificados: { type: array, items: { $ref: '#/components/schemas/Certificate' } }
+        emCurso:
+          type: array
+          items:
+            type: object
+            required: [projectId, titulo]
+            properties:
+              projectId: { type: string }
+              titulo: { type: string }
+    CertificateVerification:
+      type: object
+      required: [codigoVerificador, nome, rgaMascarado, horas, emitidoEm, project]
+      properties:
+        codigoVerificador: { type: string }
+        nome: { type: string }
+        rgaMascarado: { type: [string, 'null'], pattern: '^\d{4}\*{6}\d{2}$' }
+        horas: { type: number }
+        emitidoEm: { type: string, format: date-time }
+        project: { $ref: '#/components/schemas/Certificate/properties/project' }
+    StudentRow:
+      type: object
+      required: [userId, nome, rga, curso, projetosAtivos, projetos, horas, bolsasAtivas, acumulo]
+      properties:
+        userId: { type: string }
+        nome: { type: string }
+        rga: { type: [string, 'null'] }
+        curso: { type: [string, 'null'] }
+        projetosAtivos: { type: integer, minimum: 0 }
+        projetos:
+          type: array
+          items:
+            type: object
+            required: [id, titulo, status]
+            properties:
+              id: { type: string }
+              titulo: { type: string }
+              status: { $ref: '#/components/schemas/StatusInscricao' }
+        horas: { $ref: '#/components/schemas/Hours' }
+        bolsasAtivas: { type: integer, minimum: 0 }
+        acumulo: { type: boolean }
+    Hours:
+      type: object
+      required: [extensao, pesquisa, emCurso, certificados, total]
+      properties:
+        extensao: { type: number, minimum: 0 }
+        pesquisa: { type: number, minimum: 0 }
+        emCurso: { type: number, minimum: 0 }
+        certificados: { type: integer, minimum: 0 }
+        total: { type: number, minimum: 0, description: Extensão + pesquisa certificadas }
+    HoursReport:
+      type: object
+      required: [totais, alunos]
+      properties:
+        totais:
+          type: object
+          required: [extensao, pesquisa, emCurso]
+          properties:
+            extensao: { type: number }
+            pesquisa: { type: number }
+            emCurso: { type: number }
+        alunos:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/Hours'
+              - type: object
+                required: [userId, nome, rga, curso]
+                properties:
+                  userId: { type: string }
+                  nome: { type: string }
+                  rga: { type: [string, 'null'] }
+                  curso: { type: [string, 'null'] }
+    AdminDashboard:
+      type: object
+      required: [periodo, stats, novidades, acumulos, propostas, alunos]
+      properties:
+        periodo: { type: string, pattern: '^\d{4}/[12]$' }
+        stats:
+          type: object
+          required: [projetosAtivos, alunosEmProjetos, propostasAguardando, relatoriosAtrasados]
+          properties:
+            projetosAtivos: { type: integer }
+            alunosEmProjetos: { type: integer }
+            propostasAguardando: { type: integer }
+            relatoriosAtrasados: { type: integer }
+        novidades:
+          type: array
+          items:
+            type: object
+            required: [tipo, texto, link, quando]
+            properties:
+              tipo: { enum: [PROPOSTA, CERTIFICADO] }
+              texto: { type: string }
+              link: { type: string }
+              quando: { type: string, format: date-time }
+        acumulos:
+          type: array
+          items:
+            type: object
+            required: [userId, nome, projetos]
+            properties:
+              userId: { type: string }
+              nome: { type: string }
+              projetos: { type: array, items: { type: string } }
+        propostas: { type: array, maxItems: 3, items: { $ref: '#/components/schemas/Project' } }
+        alunos: { type: array, maxItems: 6, items: { $ref: '#/components/schemas/StudentRow' } }
+    GrantsOverview:
+      type: object
+      required: [acumulos, projetos]
+      properties:
+        acumulos:
+          type: array
+          items:
+            type: object
+            required: [userId, nome, bolsas]
+            properties:
+              userId: { type: string }
+              nome: { type: string }
+              bolsas:
+                type: array
+                minItems: 2
+                items:
+                  type: object
+                  required: [id, tipo, modalidade, inicio, projeto, docente]
+                  properties:
+                    id: { type: string }
+                    tipo: { enum: [CNPQ, PROEC] }
+                    modalidade: { type: string }
+                    inicio: { type: string, format: date }
+                    projeto: { type: string }
+                    docente: { type: string }
+        projetos:
+          type: array
+          items:
+            type: object
+            required: [id, titulo, docente, CNPQ, PROEC]
+            properties:
+              id: { type: string }
+              titulo: { type: string }
+              docente: { type: string }
+              CNPQ: { $ref: '#/components/schemas/GrantPanel/properties/cotas/additionalProperties' }
+              PROEC: { $ref: '#/components/schemas/GrantPanel/properties/cotas/additionalProperties' }
+    AdminReport:
+      allOf:
+        - $ref: '#/components/schemas/Report'
+        - type: object
+          required: [project]
+          properties:
+            comentario: { type: [string, 'null'] }
+            project:
+              type: object
+              required: [id, titulo, docente]
+              properties:
+                id: { type: string }
+                titulo: { type: string }
+                docente: { type: string }
